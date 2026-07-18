@@ -15,6 +15,7 @@
 }
 .join-card .form-status { min-height: 1.2em; font-size: 0.85rem; }
 .join-card .form-status.error { color: var(--accent); }
+.join-card .form-status.ok { color: #2e7d4f; }
 
 /* ---------- Game layout: board + sidebar ---------- */
 .game-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 32px; align-items: start; }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator — Sudoku Expert Rules Challenge</title>
+<meta name="description" content="Facilitator controls for the Sudoku Expert Rules Challenge: view current standings and reset for the next cohort.">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="mark">4AI</span>Sudoku — Facilitator</div>
+    <a href="/" class="btn btn-outline" style="padding:8px 16px;">Student view →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Facilitator</span>
+    <h1>Current standings &amp; reset</h1>
+    <p class="lede">Check the current cohort's results here before resetting. Resetting clears every player and score so the next cohort starts with an empty leaderboard — it cannot be undone.</p>
+  </div>
+</header>
+
+<div class="demo-shell">
+
+  <div class="sidebar-card">
+    <h3>Current standings</h3>
+    <ul class="leaderboard-list" id="leaderboardList"></ul>
+    <p class="fine" id="emptyState">No players yet.</p>
+  </div>
+
+  <div class="join-card">
+    <label for="accessCode">Access code</label>
+    <input type="password" id="accessCode" autocomplete="off">
+    <button type="button" class="btn btn-primary" id="resetBtn">Reset for next cohort</button>
+    <p class="form-status" id="resetStatus"></p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container footer-inner">
+    <p class="fine">Basics4AI · Non-research demo. Part of Soumya K. De's PhD research, University at Buffalo.</p>
+  </div>
+</footer>
+
+<script src="/static/facilitator.js"></script>
+</body>
+</html>

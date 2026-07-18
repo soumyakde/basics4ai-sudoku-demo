@@ -38,6 +38,12 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(title="Basics4AI Sudoku Expert Rules Challenge")
@@ -146,6 +152,17 @@ def _sort_key(entry: dict):
     )
 
 
+def _check_code(access_code: str):
+    expected = os.environ.get("FACILITATOR_ACCESS_CODE")
+    if not expected:
+        raise HTTPException(
+            500,
+            "Server is missing FACILITATOR_ACCESS_CODE — ask the site admin to set it.",
+        )
+    if access_code != expected:
+        raise HTTPException(401, "Incorrect access code.")
+
+
 # ---------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------
@@ -158,6 +175,11 @@ def serve_index():
 @app.get("/leaderboard")
 def serve_leaderboard_page():
     return FileResponse(BASE_DIR / "static" / "leaderboard.html")
+
+
+@app.get("/facilitator")
+def serve_facilitator_page():
+    return FileResponse(BASE_DIR / "static" / "facilitator.html")
 
 
 class JoinBody(BaseModel):
@@ -255,6 +277,21 @@ def leaderboard():
     entries = [_leaderboard_entry(pid, p) for pid, p in _players.items()]
     entries.sort(key=_sort_key)
     return JSONResponse({"players": entries})
+
+
+class ResetBody(BaseModel):
+    access_code: str
+
+
+@app.post("/api/facilitator/reset")
+def facilitator_reset(body: ResetBody):
+    """Wipes every current player and the live leaderboard, for the next
+    cohort to start fresh. Access-code gated since this is destructive —
+    it discards every currently-playing child's in-progress score."""
+    _check_code(body.access_code)
+    cleared_count = len(_players)
+    _players.clear()
+    return JSONResponse({"ok": True, "cleared_count": cleared_count})
 
 
 if __name__ == "__main__":
