@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudoku Expert Rules Challenge — Basics4AI</title>
+<meta name="description" content="Fill in the missing squares on a partly-solved Sudoku board, following the rules, and race the live leaderboard.">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="mark">4AI</span>Sudoku Expert Rules Challenge</div>
+    <a href="/leaderboard" class="btn btn-outline" style="padding:8px 16px;" target="_blank">Projector view →</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Solo puzzle, live leaderboard</span>
+    <h1>Sudoku: Expert Rules Challenge</h1>
+    <p class="lede">Most of the board is already filled in. Finish the last 6 squares by following the rules of Sudoku — every move is checked as you go.</p>
+  </div>
+</header>
+
+<div class="demo-shell">
+
+  <!-- ============== JOIN SCREEN ============== -->
+  <section id="joinScreen">
+    <div class="join-card">
+      <label for="nameInput">Enter your name to start</label>
+      <input type="text" id="nameInput" maxlength="40" autocomplete="off" placeholder="First name or nickname">
+      <button type="button" class="btn btn-primary" id="joinBtn">Start Puzzle</button>
+      <p class="form-status" id="joinStatus"></p>
+    </div>
+  </section>
+
+  <!-- ============== GAME SCREEN ============== -->
+  <section id="gameScreen" class="hidden">
+    <div class="status-row">
+      <div><span class="my-name" id="myName"></span></div>
+      <div class="my-progress" id="myProgress"></div>
+      <div class="my-score" id="myScore">0</div>
+    </div>
+
+    <div class="finished-banner hidden" id="finishedBanner"></div>
+
+    <div class="game-layout">
+      <div>
+        <div class="move-feedback" id="moveFeedback"></div>
+        <div class="board-wrap">
+          <div class="sudoku-board" id="board"></div>
+        </div>
+        <div class="digit-picker" id="digitPicker"></div>
+      </div>
+
+      <div>
+        <div class="sidebar-card">
+          <h3>Rules of Sudoku</h3>
+          <ol id="rulesList"></ol>
+        </div>
+        <div class="sidebar-card">
+          <h3>Live Leaderboard</h3>
+          <ul class="leaderboard-list" id="leaderboardList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container footer-inner">
+    <p class="fine">Basics4AI · Non-research demo — only your first name/nickname and live score are shown during this session; nothing is stored afterward. Part of Soumya K. De's PhD research, University at Buffalo.</p>
+  </div>
+</footer>
+
+<script src="/static/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* Sudoku Expert Rules Challenge — game-specific styles, layered on base.css */
+
+.hidden { display: none !important; }
+
+.demo-shell { max-width: 1080px; margin: 0 auto; padding: 28px; }
+
+/* ---------- Join screen ---------- */
+.join-card {
+  border: 1px solid var(--line); background: var(--paper-alt); padding: 30px 34px; margin-bottom: 24px; max-width: 480px;
+}
+.join-card label { display: block; font-weight: 600; margin-bottom: 8px; }
+.join-card input[type="text"] {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper);
+  font-family: var(--font-sans); font-size: 1rem; margin-bottom: 14px;
+}
+.join-card .form-status { min-height: 1.2em; font-size: 0.85rem; }
+.join-card .form-status.error { color: var(--accent); }
+
+/* ---------- Game layout: board + sidebar ---------- */
+.game-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 32px; align-items: start; }
+@media (max-width: 880px) { .game-layout { grid-template-columns: 1fr; } }
+
+.status-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding: 12px 16px; border: 1px solid var(--line); background: var(--paper-alt); }
+.status-row .my-name { font-weight: 700; }
+.status-row .my-score { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.status-row .my-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+
+/* ---------- Board ---------- */
+.board-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+.sudoku-board {
+  display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);
+  width: 100%; max-width: 480px; aspect-ratio: 1 / 1;
+  border: 3px solid var(--ink); background: var(--ink);
+  gap: 1px;
+}
+.sudoku-cell {
+  background: var(--paper); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: clamp(1rem, 3.2vw, 1.5rem); font-weight: 700; color: var(--ink);
+  border: none; cursor: default; position: relative;
+}
+.sudoku-cell.blank { background: #fdf6e3; cursor: pointer; color: var(--accent); }
+.sudoku-cell.blank:hover { background: #faecc4; }
+.sudoku-cell.selected { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 2; }
+.sudoku-cell.solved { background: rgba(46,125,79,0.12); color: #2e7d4f; cursor: default; }
+.sudoku-cell.wrong { background: var(--accent-tint); color: var(--accent); }
+/* thicker box borders every 3 cells */
+.sudoku-cell.border-right { border-right: 3px solid var(--ink); }
+.sudoku-cell.border-bottom { border-bottom: 3px solid var(--ink); }
+
+/* ---------- Digit picker ---------- */
+.digit-picker { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; max-width: 480px; margin: 0 auto 18px; }
+.digit-btn {
+  padding: 12px 0; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.digit-btn:hover:not(:disabled) { background: var(--paper-alt); border-color: var(--accent); }
+.digit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Move feedback ---------- */
+.move-feedback { border: 1px solid var(--line); padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; min-height: 1.2em; max-width: 480px; margin-left: auto; margin-right: auto; text-align: center; }
+.move-feedback.compliant { border-color: #2e7d4f; background: rgba(46,125,79,0.08); }
+.move-feedback.noncompliant { border-color: var(--accent); background: var(--accent-tint); }
+
+.finished-banner {
+  border: 2px solid var(--gold); background: var(--paper-alt); padding: 18px 22px; text-align: center;
+  font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 18px; max-width: 480px; margin-left: auto; margin-right: auto;
+}
+
+/* ---------- Sidebar: rules + leaderboard ---------- */
+.sidebar-card { border: 1px solid var(--line); background: var(--paper); padding: 20px 22px; margin-bottom: 22px; }
+.sidebar-card h3 { margin-bottom: 12px; }
+.sidebar-card ol { padding-left: 20px; color: var(--ink-soft); font-size: 0.9rem; }
+.sidebar-card ol li { margin-bottom: 8px; }
+
+.leaderboard-list { list-style: none; padding: 0; margin: 0; }
+.leaderboard-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 0.9rem;
+}
+.leaderboard-list li:last-child { border-bottom: none; }
+.leaderboard-list .lb-rank { font-family: var(--font-mono); color: var(--ink-soft); width: 1.6em; flex-shrink: 0; }
+.leaderboard-list .lb-name { flex: 1; font-weight: 600; }
+.leaderboard-list .lb-name.me { color: var(--accent); }
+.leaderboard-list .lb-score { font-family: var(--font-serif); font-weight: 700; color: var(--accent); }
+.leaderboard-list .lb-progress { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); }
+.leaderboard-list .lb-badge { font-size: 0.68rem; font-family: var(--font-mono); text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--gold); color: var(--gold); }
+
+/* ---------- Standalone projection leaderboard page ---------- */
+.projection-shell { max-width: 900px; margin: 0 auto; padding: 40px 28px; }
+.projection-shell h1 { text-align: center; margin-bottom: 30px; }
+.projection-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); }
+.projection-list li {
+  display: flex; align-items: center; gap: 20px; padding: 16px 24px; border-bottom: 1px solid var(--line);
+  font-size: 1.3rem;
+}
+.projection-list li:last-child { border-bottom: none; }
+.projection-list li:nth-child(odd) { background: var(--paper-alt); }
+.projection-list .p-rank { font-family: var(--font-serif); font-weight: 700; font-size: 1.6rem; width: 1.4em; color: var(--gold); }
+.projection-list .p-name { flex: 1; font-weight: 700; }
+.projection-list .p-score { font-family: var(--font-serif); font-weight: 700; color: var(--accent); font-size: 1.6rem; width: 3em; text-align: right; }
+.projection-list .p-progress { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); width: 6em; text-align: right; }
+.projection-list .p-badge { font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--gold); color: var(--gold); }
+.projection-empty { text-align: center; color: var(--ink-soft); padding: 60px 0; font-size: 1.1rem; }
