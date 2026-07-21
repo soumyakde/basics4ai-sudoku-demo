@@ -9,8 +9,8 @@
   border: 1px solid var(--line); background: var(--paper-alt); padding: 30px 34px; margin-bottom: 24px; max-width: 480px;
 }
 .join-card label { display: block; font-weight: 600; margin-bottom: 8px; }
-.join-card input[type="text"] {
-  width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper);
+.join-card input[type="text"], .join-card input[type="password"] {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
   font-family: var(--font-sans); font-size: 1rem; margin-bottom: 14px;
 }
 .join-card .form-status { min-height: 1.2em; font-size: 0.85rem; }
